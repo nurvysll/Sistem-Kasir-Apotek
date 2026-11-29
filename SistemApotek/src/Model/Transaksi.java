@@ -9,6 +9,7 @@ public class Transaksi {
     private int id;
     private LocalDateTime tanggal = LocalDateTime.now();
     private int idKasir;
+    private String namaKasir;
     private double total;
     private String metode = "CASH";
     private double bayar;
@@ -21,6 +22,18 @@ public class Transaksi {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public int getIdTransaksi() {
+        return id;
+    }
+    
+    public String getNamaKasir() {
+        return namaKasir;
+    }
+
+    public void setNamaKasir(String namaKasir) {
+        this.namaKasir = namaKasir;
     }
 
     public LocalDateTime getTanggal() {

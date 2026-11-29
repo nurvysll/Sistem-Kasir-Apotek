@@ -62,6 +62,9 @@ public class StrukDialog extends javax.swing.JDialog {
         setLocationRelativeTo(parent);
     }
 
+    public static void tampil(java.awt.Frame parent, Transaksi t) {
+        new StrukDialog(parent, t).setVisible(true);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

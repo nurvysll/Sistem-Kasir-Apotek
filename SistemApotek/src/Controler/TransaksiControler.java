@@ -224,8 +224,9 @@ public class TransaksiControler {
 
         try (Connection con = koneksiDB.getCon();
              PreparedStatement ps = con.prepareStatement(
-                "SELECT id, tanggal, id_kasir, total, metode, bayar, kembalian "
-                + "FROM transaksi ORDER BY tanggal DESC, id DESC");
+                "SELECT t.id, t.tanggal, t.id_kasir, t.total, t.metode, t.bayar, t.kembalian, u.nama_lengkap "
+                + "FROM transaksi t LEFT JOIN users u ON u.id = t.id_kasir "
+                + "ORDER BY t.tanggal DESC, t.id DESC");
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -279,6 +280,13 @@ public class TransaksiControler {
         return hasil;
     }
 
+    public void ambilDetail(Transaksi t) throws TransaksiException {
+        t.kosongkan();
+        for (ItemKeranjang item : ambilDetail(t.getId())) {
+            t.tambahItem(item);
+        }
+    }
+    
     public Transaksi ambilTransaksi(int idTransaksi)
             throws TransaksiException {
 
@@ -286,8 +294,9 @@ public class TransaksiControler {
 
         try (Connection con = koneksiDB.getCon();
              PreparedStatement ps = con.prepareStatement(
-                "SELECT id, tanggal, id_kasir, total, metode, bayar, kembalian "
-                + "FROM transaksi WHERE id = ?")) {
+                "SELECT t.id, t.tanggal, t.id_kasir, t.total, t.metode, t.bayar, t.kembalian, u.nama_lengkap "
+                + "FROM transaksi t LEFT JOIN users u ON u.id = t.id_kasir "
+                + "WHERE t.id = ?")) {
 
             ps.setInt(1, idTransaksi);
 
@@ -322,6 +331,7 @@ public class TransaksiControler {
         }
 
         t.setIdKasir(rs.getInt("id_kasir"));
+        t.setNamaKasir(rs.getString("nama_lengkap"));
         t.setTotal(rs.getDouble("total"));
         t.setMetode(rs.getString("metode"));
         t.setBayar(rs.getDouble("bayar"));
