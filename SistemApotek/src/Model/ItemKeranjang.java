@@ -6,6 +6,7 @@ public class ItemKeranjang {
     private double harga;
     private int jumlah;
     private int jumlahRetur;
+    private int idDetail;
 
     public ItemKeranjang() {
     }
@@ -55,6 +56,14 @@ public class ItemKeranjang {
 
     public void setJumlahRetur(int jumlahRetur) {
         this.jumlahRetur = jumlahRetur;
+    }
+    
+    public int getIdDetail() {
+        return idDetail;
+    }
+
+    public void setIdDetail(int idDetail) {
+        this.idDetail = idDetail;
     }
 
     public int getSisaRetur() {

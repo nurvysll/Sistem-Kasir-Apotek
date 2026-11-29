@@ -323,8 +323,8 @@ public class FormKasir extends javax.swing.JFrame {
         lblKembalianNilai.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblKembalianNilai.setText("Rp 0");
 
-        btnBayar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBayar.setBackground(new java.awt.Color(46, 125, 50));
+        btnBayar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnBayar.setForeground(new java.awt.Color(255, 255, 255));
         btnBayar.setText("BAYAR");
         btnBayar.addActionListener(this::btnBayarActionPerformed);

@@ -278,7 +278,7 @@ public class FormRetur extends javax.swing.JFrame {
         r.setKodeObat(it.getKodeObat());
         r.setJumlah((int) spJumlah.getValue());
         r.setAlasan(txtAlasan.getText().trim());
-        r.setIdUser(Sesi.user.getIdUser());
+        r.setIdUser(Sesi.getUser().getIdUser());
         if (JOptionPane.showConfirmDialog(this, "Retur " + r.getJumlah() + " x " + it.getNamaObat() + "?",
                 "Konfirmasi", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
             return;
@@ -319,3 +319,4 @@ public class FormRetur extends javax.swing.JFrame {
     private javax.swing.JTextField txtAlasan;
     private javax.swing.JTextField txtId;
     // End of variables declaration//GEN-END:variables
+}

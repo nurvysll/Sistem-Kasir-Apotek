@@ -1,9 +1,11 @@
 package View;
 
 import Controler.TransaksiControler;
+import Controler.TransaksiException;
 import Model.ItemKeranjang;
 import Model.Transaksi;
 import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -11,7 +13,7 @@ public class FormRiwayat extends javax.swing.JFrame {
 
 
     private final TransaksiControler ctrl = new TransaksiControler();
-    private ArrayList<Transaksi> data = new ArrayList<>();
+    private List<Transaksi> data = new ArrayList<>();
     private DefaultTableModel modelTrans;
     private DefaultTableModel modelDetail;
 
@@ -158,7 +160,12 @@ public class FormRiwayat extends javax.swing.JFrame {
     }//GEN-LAST:event_btnStrukActionPerformed
 
     private void muat() {
-        data = ctrl.riwayat();
+        try {
+            data = ctrl.riwayat();
+        } catch (TransaksiException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Gagal memuat riwayat", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         modelTrans.setRowCount(0);
         modelDetail.setRowCount(0);
         for (Transaksi t : data) {
@@ -175,7 +182,12 @@ public class FormRiwayat extends javax.swing.JFrame {
             return;
         }
         Transaksi t = data.get(b);
-        ctrl.ambilDetail(t);
+        try {
+            ctrl.ambilDetail(t);
+        } catch (TransaksiException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Gagal memuat detail", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         for (ItemKeranjang i : t.getItems()) {
             modelDetail.addRow(new Object[] {i.getKodeObat(), i.getNamaObat(), Tema.rp(i.getHarga()),
                 i.getJumlah(), Tema.rp(i.getSubtotal())});
@@ -189,7 +201,12 @@ public class FormRiwayat extends javax.swing.JFrame {
             return;
         }
         Transaksi t = data.get(b);
-        ctrl.ambilDetail(t);
+        try {
+            ctrl.ambilDetail(t);
+        } catch (TransaksiException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Gagal memuat detail", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         StrukDialog.tampil(this, t);
     }
 

@@ -7,7 +7,7 @@ import java.util.List;
 
 public class LaporanControler {
     public LaporanControler() {
-        koneksiDB.getCon();
+        koneksiDB.pastikan();
     }
 
     // Query yang hasilnya satu angka

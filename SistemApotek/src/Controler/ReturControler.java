@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class ReturControler {
     public ReturControler() {
-        koneksiDB.getCon();
+        koneksiDB.pastikan();
     }
 
     /** Item pada sebuah transaksi beserta jumlah yang sudah diretur. Kosong kalau transaksi tidak ada. */
@@ -47,7 +47,7 @@ public class ReturControler {
      * dan tidak boleh melebihi jumlah yang dibeli. Stok dikembalikan.
      */
     public void proses(Retur r) throws TransaksiException {
-        Connection c = koneksiDB.getCon();
+        Connection c = koneksiDB.pastikan();
         if (c == null) {
             throw new TransaksiException("Tidak terhubung ke database");
         }
