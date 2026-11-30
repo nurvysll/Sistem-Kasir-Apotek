@@ -195,7 +195,7 @@ public class FormLogin extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this,
                     "Login Berhasil! Selamat datang, " + user.getNamaLengkap(),
                     "Sukses", JOptionPane.INFORMATION_MESSAGE);
-            new FormObat().setVisible(true);
+            new FormMenuUtama().setVisible(true);
             this.dispose();
         } else {
             JOptionPane.showMessageDialog(this,
