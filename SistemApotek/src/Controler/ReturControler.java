@@ -12,7 +12,6 @@ public class ReturControler {
         koneksiDB.pastikan();
     }
 
-    /** Item pada sebuah transaksi beserta jumlah yang sudah diretur. Kosong kalau transaksi tidak ada. */
     public ArrayList<ItemKeranjang> itemUntukRetur(int idTransaksi) {
         Map<String, ItemKeranjang> peta = new LinkedHashMap<>();
         try {
@@ -42,10 +41,7 @@ public class ReturControler {
         return new ArrayList<>(peta.values());
     }
 
-    /**
-     * Memproses retur. Hanya boleh untuk obat yang ada di transaksi tersebut
-     * dan tidak boleh melebihi jumlah yang dibeli. Stok dikembalikan.
-     */
+ 
     public void proses(Retur r) throws TransaksiException {
         Connection c = koneksiDB.pastikan();
         if (c == null) {
