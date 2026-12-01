@@ -26,7 +26,9 @@ public class ReturControler {
                     rs.getString("nama_obat"), rs.getDouble("harga"), rs.getInt("jml")));
             }
             PreparedStatement ps2 = koneksiDB.con.prepareStatement(
-                "SELECT kode_obat, SUM(jumlah) AS jml FROM retur WHERE id_transaksi=? GROUP BY kode_obat");
+                "SELECT d.kode_obat, SUM(r.jumlah) AS jml "
+                + "FROM retur r JOIN detail_transaksi d ON r.id_detail_transaksi = d.id "
+                + "WHERE d.id_transaksi=? GROUP BY d.kode_obat");
             ps2.setInt(1, idTransaksi);
             ResultSet rs2 = ps2.executeQuery();
             while (rs2.next()) {
@@ -68,7 +70,9 @@ public class ReturControler {
             }
             int sudah = 0;
             try (PreparedStatement ps = c.prepareStatement(
-                    "SELECT COALESCE(SUM(jumlah),0) AS jml FROM retur WHERE id_transaksi=? AND kode_obat=?")) {
+                "SELECT COALESCE(SUM(r.jumlah),0) AS jml FROM retur r "
+                + "JOIN detail_transaksi d ON r.id_detail_transaksi = d.id "
+                + "WHERE d.id_transaksi=? AND d.kode_obat=?")) {
                 ps.setInt(1, r.getIdTransaksi());
                 ps.setString(2, r.getKodeObat());
                 try (ResultSet rs = ps.executeQuery()) {
@@ -85,16 +89,25 @@ public class ReturControler {
                 throw new TransaksiException("Jumlah retur melebihi yang bisa diretur (sisa " + sisa + ")");
             }
             double nilai = harga * r.getJumlah();
+            int idDetail = 0;
             try (PreparedStatement ps = c.prepareStatement(
-                    "INSERT INTO retur (id_transaksi, kode_obat, jumlah, alasan, tanggal, id_user, nilai_retur) "
-                    + "VALUES (?,?,?,?,?,?,?)")) {
+                    "SELECT id FROM detail_transaksi WHERE id_transaksi=? AND kode_obat=? ORDER BY id LIMIT 1")) {
                 ps.setInt(1, r.getIdTransaksi());
                 ps.setString(2, r.getKodeObat());
-                ps.setInt(3, r.getJumlah());
-                ps.setString(4, r.getAlasan());
-                ps.setTimestamp(5, Timestamp.valueOf(java.time.LocalDateTime.now()));
-                ps.setInt(6, r.getIdUser());
-                ps.setDouble(7, nilai);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        idDetail = rs.getInt("id");
+                    }
+                }
+            }
+            try (PreparedStatement ps = c.prepareStatement(
+                    "INSERT INTO retur (id_detail_transaksi, jumlah, alasan, tanggal, nilai_retur) "
+                    + "VALUES (?,?,?,?,?)")) {
+                ps.setInt(1, idDetail);
+                ps.setInt(2, r.getJumlah());
+                ps.setString(3, r.getAlasan());
+                ps.setTimestamp(4, new java.sql.Timestamp(System.currentTimeMillis()));
+                ps.setDouble(5, nilai);
                 ps.executeUpdate();
             }
             try (PreparedStatement ps = c.prepareStatement("UPDATE obat SET stok = stok + ? WHERE kode_obat=?")) {

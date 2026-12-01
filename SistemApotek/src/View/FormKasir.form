@@ -40,7 +40,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="btnCari" attributes="0"/>
                           </Group>
-                          <Component id="scrollObat" max="32767" attributes="0"/>
+                          <Component id="scrollObat" pref="412" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="lblJumlah" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
@@ -52,7 +52,7 @@
                       <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="lblKeranjang" attributes="0"/>
-                          <Component id="scrollKeranjang" max="32767" attributes="0"/>
+                          <Component id="scrollKeranjang" pref="412" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="btnHapusItem" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
@@ -106,7 +106,7 @@
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="lblKeranjang" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="scrollKeranjang" max="32767" attributes="0"/>
+                      <Component id="scrollKeranjang" pref="281" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="btnHapusItem" alignment="3" attributes="0"/>
