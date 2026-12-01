@@ -1,5 +1,6 @@
 package View;
 
+import Controler.Sesi;
 import Controler.TransaksiControler;
 import Controler.TransaksiException;
 import Model.ItemKeranjang;
@@ -345,7 +346,7 @@ public class FormKasir extends javax.swing.JFrame {
                                 .addComponent(txtCari)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnCari))
-                            .addComponent(scrollObat)
+                            .addComponent(scrollObat, javax.swing.GroupLayout.DEFAULT_SIZE, 412, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblJumlah)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -355,7 +356,7 @@ public class FormKasir extends javax.swing.JFrame {
                         .addGap(20, 20, 20)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblKeranjang)
-                            .addComponent(scrollKeranjang)
+                            .addComponent(scrollKeranjang, javax.swing.GroupLayout.DEFAULT_SIZE, 412, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(btnHapusItem)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -397,7 +398,7 @@ public class FormKasir extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblKeranjang)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(scrollKeranjang)
+                        .addComponent(scrollKeranjang, javax.swing.GroupLayout.DEFAULT_SIZE, 281, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnHapusItem)
@@ -488,6 +489,11 @@ public class FormKasir extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Keranjang masih kosong.");
             return;
         }
+        
+        if (Sesi.getUser() == null) {
+            JOptionPane.showMessageDialog(this, "Silakan login terlebih dahulu.");
+            return;
+        }
 
         Pembayaran pembayaran = Pembayaran.dari(cmbMetode.getSelectedItem().toString());
         double total = keranjang.hitungTotal();
@@ -500,7 +506,7 @@ public class FormKasir extends javax.swing.JFrame {
             return;
         }
 
-        keranjang.setIdKasir(idKasir);
+        keranjang.setIdKasir(Sesi.getUser().getIdUser());
         keranjang.setMetode(pembayaran.getMetode());
         keranjang.setBayar(bayar);
 
