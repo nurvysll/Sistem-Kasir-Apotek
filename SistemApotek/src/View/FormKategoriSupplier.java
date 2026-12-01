@@ -313,16 +313,24 @@ public class FormKategoriSupplier extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tabelSupplier.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tabelSupplierMouseClicked(evt);
+            }
+        });
         jScrollPane3.setViewportView(tabelSupplier);
 
         buttonUbahSupplier.setText("Ubah");
+        buttonUbahSupplier.addActionListener(this::buttonUbahSupplierActionPerformed);
 
         buttonHapusSupplier.setText("Hapus");
+        buttonHapusSupplier.addActionListener(this::buttonHapusSupplierActionPerformed);
 
         buttonResetSupplier.setText("Reset");
         buttonResetSupplier.addActionListener(this::buttonResetSupplierActionPerformed);
 
         buttonTambahSupplier.setText("Tambah");
+        buttonTambahSupplier.addActionListener(this::buttonTambahSupplierActionPerformed);
 
         isiSupplier.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -436,7 +444,8 @@ public class FormKategoriSupplier extends javax.swing.JFrame {
     }//GEN-LAST:event_buttonTambahKategoriActionPerformed
 
     private void buttonResetSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonResetSupplierActionPerformed
-        // TODO add your handling code here:
+        kosongkanSupplier();
+        tabelSupplier.clearSelection();
     }//GEN-LAST:event_buttonResetSupplierActionPerformed
 
     private void isiSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_isiSupplierActionPerformed
@@ -454,6 +463,122 @@ public class FormKategoriSupplier extends javax.swing.JFrame {
     private void alamatSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alamatSupplierActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_alamatSupplierActionPerformed
+
+    private void buttonTambahSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonTambahSupplierActionPerformed
+        String nama = isiSupplier.getText().trim();
+
+        if (nama.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nama supplier wajib diisi");
+            return;
+        }
+
+        Supplier s = new Supplier(
+            0,
+            nama,
+            noSupplier.getText().trim(),
+            alamatSupplier.getText().trim()
+        );
+
+        if (supplierControler.tambah(s)) {
+            tampilSupplier();
+            kosongkanSupplier();
+        } else {
+            JOptionPane.showMessageDialog(this, "Gagal menambah supplier");
+        }
+    }//GEN-LAST:event_buttonTambahSupplierActionPerformed
+
+    private void tabelSupplierMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabelSupplierMouseClicked
+        int baris = tabelSupplier.getSelectedRow();
+
+        if (baris < 0) {
+            return;
+        }
+
+        isiSupplier.setText(
+            tabelSupplier.getValueAt(baris, 1).toString()
+        );
+
+        Object telp = tabelSupplier.getValueAt(baris, 2);
+        Object alamat = tabelSupplier.getValueAt(baris, 3);
+
+        noSupplier.setText(
+            telp == null ? "" : telp.toString()
+        );
+
+        alamatSupplier.setText(
+            alamat == null ? "" : alamat.toString()
+        );
+    }//GEN-LAST:event_tabelSupplierMouseClicked
+
+    private void buttonUbahSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonUbahSupplierActionPerformed
+        int baris = tabelSupplier.getSelectedRow();
+
+        if (baris < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih supplier di tabel dulu");
+            return;
+        }
+
+        String nama = isiSupplier.getText().trim();
+
+        if (nama.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nama supplier wajib diisi");
+            return;
+        }
+
+        int id = Integer.parseInt(
+            tabelSupplier.getValueAt(baris, 0).toString()
+        );
+
+        Supplier s = new Supplier(
+            id,
+            nama,
+            noSupplier.getText().trim(),
+            alamatSupplier.getText().trim()
+        );
+
+        if (supplierControler.ubah(s)) {
+            tampilSupplier();
+            kosongkanSupplier();
+            tabelSupplier.clearSelection();
+        } else {
+            JOptionPane.showMessageDialog(this, "Gagal mengubah supplier");
+        }
+    }//GEN-LAST:event_buttonUbahSupplierActionPerformed
+
+    private void buttonHapusSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonHapusSupplierActionPerformed
+        int baris = tabelSupplier.getSelectedRow();
+
+        if (baris < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih supplier di tabel dulu");
+            return;
+        }
+
+        int yakin = JOptionPane.showConfirmDialog(
+            this,
+            "Hapus supplier ini?",
+            "Konfirmasi",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (yakin != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        int id = Integer.parseInt(
+            tabelSupplier.getValueAt(baris, 0).toString()
+        );
+
+        if (supplierControler.hapus(id)) {
+            tampilSupplier();
+            kosongkanSupplier();
+            tabelSupplier.clearSelection();
+        } else {
+            JOptionPane.showMessageDialog(
+                this,
+                "Gagal menghapus. Supplier ini masih dipakai oleh data obat."
+            );
+        }
+    }//GEN-LAST:event_buttonHapusSupplierActionPerformed
 
     /**
      * @param args the command line arguments

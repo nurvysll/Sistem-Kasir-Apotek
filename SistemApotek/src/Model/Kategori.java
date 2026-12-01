@@ -11,11 +11,24 @@ public class Kategori {
         this.namaKategori = namaKategori;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-    public String getNamaKategori() { return namaKategori; }
-    public void setNamaKategori(String namaKategori) { this.namaKategori = namaKategori; }
+    public int getId() {
+        return id;
+    }
+    
+    public void setId(int id) {
+        this.id = id;
+    }
+    
+    public String getNamaKategori() {
+        return namaKategori;
+    }
+    
+    public void setNamaKategori(String namaKategori) {
+        this.namaKategori = namaKategori;
+    }
 
     @Override
-    public String toString() { return namaKategori; }   // supaya rapi kalau dipakai di combo box
+    public String toString() {
+        return namaKategori;
+    }
 }
