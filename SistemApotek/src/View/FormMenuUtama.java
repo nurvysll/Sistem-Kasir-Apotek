@@ -22,6 +22,7 @@ public class FormMenuUtama extends javax.swing.JFrame {
         User user = Sesi.getUser();
         if (user != null) {
             lblUser.setText("Selamat Datang, " + user.getNamaLengkap() + " (" + user.getRole() + ")");
+            btnKategoriSupplier.setVisible(user.getRole().equalsIgnoreCase("admin"));
             btnObat.setVisible(user.bolehAkses("Obat"));
             btnKasir.setVisible(user.bolehAkses("Kasir"));
             btnRiwayat.setVisible(user.bolehAkses("Riwayat"));

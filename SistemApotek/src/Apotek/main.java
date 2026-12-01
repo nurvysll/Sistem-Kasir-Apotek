@@ -10,10 +10,9 @@ public class main {
         db.config();
 
         if (koneksiDB.con == null) {
-            JOptionPane.showMessageDialog(null, 
-                    "Gagal terhubung ke database apotekdb!\nPastikan MySQL di XAMPP sudah aktif.", 
-                    "Koneksi Error", 
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Gagal terhubung ke database apotekdb!\nPastikan MySQL di XAMPP sudah aktif.", 
+                "Koneksi Error", 
+                JOptionPane.ERROR_MESSAGE);
             return;
         }
 
